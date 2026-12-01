@@ -13,11 +13,14 @@ additional-css = [
     'theme/visual.css',
     'theme/hb_light.css',
     'theme/hb_dark.css',
-    'theme/pdf.css'
+    'theme/pdf.css',
+    'theme/jester-menu.css'
 ]
 additional-js = [
     'js/jquery-3.7.1.min.js',
-    'js/extra.js'
+    'js/extra.js',
+    'js/jester/jester-menu-data.js',
+    'js/jester/jester-menu.js'
 ]
 mathjax-support = false
 smart-punctuation = false

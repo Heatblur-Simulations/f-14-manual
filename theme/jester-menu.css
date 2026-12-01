@@ -1,0 +1,173 @@
+/*
+ * 交互式 Jester / Iceman 环形菜单（mdBook 组件）样式。
+ *
+ * 由 js/jester/jester-menu.js 创建 DOM，数据来自 js/jester/jester-menu-data.js。
+ * 颜色全部走 mdBook 主题变量，因此自动适配 hb_light / hb_dark。
+ */
+
+@font-face {
+  font-family: "BebasNeue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("BebasNeue-Regular"),
+       url("../jester/fonts/BebasNeue-Regular.woff") format("woff");
+}
+
+.jester-menu {
+  --jester-menu-max-width: 700px;
+
+  max-width: var(--jester-menu-max-width);
+  margin: 1.4rem auto 2rem;
+  font-family: "Lato", "proxima-nova", "Helvetica Neue", Arial, sans-serif;
+  color: var(--fg, #404040);
+  text-align: left;
+}
+
+.jester-menu__frame {
+  background: #242424;
+  border: 1px solid var(--table-border-color, #dce0e8);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.jester-menu__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #242424;
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.jester-menu__canvas:focus {
+  outline: none;
+}
+
+.jester-menu__canvas:focus-visible {
+  outline: 2px solid var(--links, #3091d1);
+  outline-offset: -3px;
+}
+
+.jester-menu__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.jester-menu__group {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--quote-bg, #e6e9ef);
+  border: 1px solid var(--table-border-color, #dce0e8);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.jester-menu__button {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0.28rem 0.72rem;
+  background: transparent;
+  color: var(--fg, #404040);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jester-menu__button + .jester-menu__button {
+  border-left: 1px solid var(--table-border-color, #dce0e8);
+}
+
+.jester-menu__button:hover:not(:disabled) {
+  background: var(--table-alternate-bg, #e6e9ef);
+}
+
+.jester-menu__button[aria-pressed="true"] {
+  background: var(--links, #3091d1);
+  color: #ffffff;
+}
+
+.jester-menu__button:focus-visible {
+  outline: 2px solid var(--links, #3091d1);
+  outline-offset: -2px;
+}
+
+.jester-menu__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jester-menu__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.jester-menu__path {
+  font-weight: 600;
+  color: var(--fg, #404040);
+}
+
+.jester-menu__hint {
+  color: var(--fg, #404040);
+  opacity: 0.7;
+}
+
+.jester-menu--error {
+  padding: 1rem;
+  border: 1px dashed var(--warning-border, #fe640b);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+@media only screen and (max-width: 720px) {
+  .jester-menu {
+    margin-top: 1rem;
+  }
+
+  .jester-menu__bar {
+    gap: 0.4rem 0.5rem;
+  }
+
+  .jester-menu__button {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .jester-menu__hint {
+    flex-basis: 100%;
+  }
+}
+
+@media print {
+  .jester-menu--no-print {
+    display: none !important;
+  }
+
+  .jester-menu__bar,
+  .jester-menu__status {
+    display: none !important;
+  }
+
+  .jester-menu__frame {
+    border: 0;
+    box-shadow: none;
+  }
+}
